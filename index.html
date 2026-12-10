@@ -940,26 +940,17 @@
       <div class="problem-card">
         <div class="meta-row">
           <div class="badges">
-            <span class="badge olympiad">Gemini API Problem Scheme</span>
-            <span class="badge">LocalStorage Key Only</span>
+            <span class="badge olympiad">Gemini AI Problem Generator</span>
+            <span class="badge">Server-managed</span>
           </div>
         </div>
 
         <h2 class="problem-title" id="genTitle">Generate Astrophysics Olympiad Problem</h2>
         <div class="scheme-box" id="genSchemeDesc">
-          Conditioned on past-year BAO, BdOAA, BSO, IOAA Junior, IOAA, and USAAO problem archetypes. Your Gemini API key stays exclusively in your browser's localStorage and is never embedded in deployed source files.
+          Conditioned on past-year BAO, BdOAA, BSO, IOAA Junior, IOAA, and USAAO problem archetypes. AstroDaily uses a secure server-side Gemini connection, so visitors never need to enter an API key.
         </div>
 
         <div class="form-grid">
-          <div class="field-group" style="grid-column: 1 / -1;">
-            <label for="apiKeyInput">Gemini API Key (from Google AI Studio)</label>
-            <div style="display: flex; gap: 0.5rem;">
-              <input type="password" class="field-input" id="apiKeyInput" style="flex: 1;" placeholder="AIzaSy..." />
-              <button class="btn-secondary" id="toggleKeyVisBtn" type="button">Show</button>
-              <button class="btn-secondary" id="saveKeyBtn" type="button">Save Key</button>
-            </div>
-          </div>
-
           <div class="field-group">
             <label for="genOlympiad">Target Olympiad Corpus</label>
             <select class="field-select" id="genOlympiad">
@@ -1531,7 +1522,6 @@
       LANG: "astrodaily_lang",
       SOLVED: "astrodaily_solved_ids",
       CUSTOM: "astrodaily_custom_problems",
-      API_KEY: "astrodaily_gemini_key",
       MODAL_SEEN: "astrodaily_modal_seen"
     };
 
@@ -1998,61 +1988,34 @@
        8. GEMINI API OLYMPIAD PROBLEM GENERATOR
        ========================================================================= */
     async function generateOlympiadProblem() {
-      const apiKey = document.getElementById("apiKeyInput").value.trim() || localStorage.getItem(STORAGE_KEYS.API_KEY) || "";
       const statusEl = document.getElementById("genStatus");
-      if (!apiKey) {
-        statusEl.style.color = "var(--danger)";
-        statusEl.textContent = "Enter and save your Gemini API key first.";
-        return;
-      }
-      localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
-
       const olympiad = document.getElementById("genOlympiad").value;
       const domain = document.getElementById("genDomain").value;
       const difficulty = document.getElementById("genDifficulty").value;
       const lang = document.getElementById("genLanguage").value;
 
       statusEl.style.color = "var(--text-muted)";
-      statusEl.textContent = "Generating Olympiad problem via Gemini API...";
+      statusEl.textContent = "Generating Olympiad problem via AstroDaily AI...";
       document.getElementById("runGenerateBtn").disabled = true;
 
       const exemplar = CURATED_PROBLEMS.find(p => p.olympiad === olympiad) || CURATED_PROBLEMS[0];
-      const promptText = `Create one original ${olympiad} astronomy and astrophysics Olympiad problem in the domain "${domain}" at difficulty "${difficulty}".
-Language: ${lang === "bn" ? "Bangla (with standard LaTeX math symbols)" : "English"}.
-Style exemplar from ${exemplar.olympiad}: "${exemplar.statement}"
-Return ONLY valid JSON with keys:
-- title (string)
-- statement (string using $...$ LaTeX for math and giving exact numerical inputs)
-- hint1 (string explaining the physical setup without giving the equation)
-- hint2 (string giving the key governing formula)
-- solution (string showing concise algebraic derivation and final numeric result)
-- answer (number, exact numeric value)
-- unit (string)`;
-
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        const res = await fetch("/api/generate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: {
-              responseMimeType: "application/json",
-              temperature: 0.7
-            }
+            olympiad,
+            domain,
+            difficulty,
+            language: lang,
+            exemplar: exemplar.statement
           })
         });
 
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`API HTTP ${res.status}: ${errText.slice(0, 140)}`);
-        }
-
         const data = await res.json();
-        const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = JSON.parse(rawJson);
-
-        if (!parsed.statement || typeof parsed.answer !== "number") {
-          throw new Error("Incomplete JSON schema returned by model.");
+        if (!res.ok) throw new Error(data.error || `Generation failed (HTTP ${res.status}).`);
+        if (!data.statement || typeof data.answer !== "number") {
+          throw new Error("Incomplete problem returned by the AI service.");
         }
 
         const newProb = {
@@ -2060,14 +2023,14 @@ Return ONLY valid JSON with keys:
           olympiad: "AI Generated",
           domain,
           difficulty,
-          title: parsed.title || `${olympiad} ${domain} Problem`,
-          statement: parsed.statement,
-          hint1: parsed.hint1 || "Identify the conserved physical quantities and governing regime.",
-          hint2: parsed.hint2 || "Set up the dimensional scaling relation from standard astrophysics laws.",
-          solution: parsed.solution || `Numerical result: ${parsed.answer} ${parsed.unit || ""}`,
-          answer: parsed.answer,
+          title: data.title || `${olympiad} ${domain} Problem`,
+          statement: data.statement,
+          hint1: data.hint1 || "Identify the conserved physical quantities and governing regime.",
+          hint2: data.hint2 || "Set up the dimensional scaling relation from standard astrophysics laws.",
+          solution: data.solution || `Numerical result: ${data.answer} ${data.unit || ""}`,
+          answer: data.answer,
           tolerance: 0.03,
-          unit: parsed.unit || ""
+          unit: data.unit || ""
         };
 
         state.customProblems.push(newProb);
@@ -2140,10 +2103,6 @@ Return ONLY valid JSON with keys:
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      // Load saved API key into field if present
-      const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
-      if (savedKey) document.getElementById("apiKeyInput").value = savedKey;
-
       applyThemeAndLang();
       renderProblemStage();
       renderKeypads();
@@ -2277,18 +2236,7 @@ Return ONLY valid JSON with keys:
         renderArchive();
       });
 
-      // API key controls & generation
-      document.getElementById("toggleKeyVisBtn").addEventListener("click", () => {
-        const inp = document.getElementById("apiKeyInput");
-        const isPass = inp.type === "password";
-        inp.type = isPass ? "text" : "password";
-        document.getElementById("toggleKeyVisBtn").textContent = isPass ? "Hide" : "Show";
-      });
-      document.getElementById("saveKeyBtn").addEventListener("click", () => {
-        const val = document.getElementById("apiKeyInput").value.trim();
-        localStorage.setItem(STORAGE_KEYS.API_KEY, val);
-        document.getElementById("genStatus").textContent = val ? "API key saved to browser localStorage." : "API key cleared.";
-      });
+      // Server-managed AI generation
       document.getElementById("runGenerateBtn").addEventListener("click", generateOlympiadProblem);
 
       // Orbital Modal controls
