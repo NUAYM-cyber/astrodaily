@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroDaily — Daily Astrophysics Olympiad Practice</title>
+  <meta name="description" content="Minimalist daily astronomy and astrophysics Olympiad problems for BAO, BdOAA, BSO, IOAA, and USAAO preparation." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B0E14'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23EAB308'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' fill='none' stroke='%2394A3B8' stroke-width='2' transform='rotate(-22 32 32)'/%3E%3Ccircle cx='52' cy='24' r='3.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F1EC;
+      --text: #18181B;
+      --text-muted: #52525B;
+      --border: #E4E2DC;
+      --accent: #1E3A8A;
+      --accent-soft: rgba(30, 58, 138, 0.08);
+      --accent-text: #FFFFFF;
+      --gold: #B45309;
+      --success: #15803D;
+      --success-bg: rgba(21, 128, 61, 0.09);
+      --danger: #B91C1C;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --font-serif: 'Newsreader', 'Noto Serif Bengali', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0E14;
+      --surface: #121722;
+      --surface-alt: #19202E;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border: #252E40;
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --accent-text: #0B0E14;
+      --gold: #FBBF24;
+      --success: #4ADE80;
+      --success-bg: rgba(74, 222, 128, 0.12);
+      --danger: #F87171;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Editorial Top Navigation */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.42rem 0.78rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4.5rem;
+    }
+
+    main.wide {
+      max-width: 1140px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Problem Card */
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 2.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 640px) {
+      .problem-card {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge.olympiad {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .badge.solved {
+      color: var(--success);
+      background: var(--success-bg);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .problem-nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .problem-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.35;
+    }
+
+    .problem-statement {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Action Bar & Hints */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      padding: 0.58rem 1.15rem;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-secondary.open {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drawer {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .drawer.visible {
+      display: block;
+    }
+
+    .drawer-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      display: block;
+      font-weight: 600;
+    }
+
+    /* Quick Answer Box on Main Stage */
+    .quick-answer-box {
+      margin-top: 1.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .answer-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.62rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .feedback-msg {
+      width: 100%;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.35rem;
+    }
+
+    .feedback-msg.ok {
+      color: var(--success);
+    }
+
+    .feedback-msg.err {
+      color: var(--danger);
+    }
+
+    /* Full-Page Math Workspace */
+    .workspace-sticky {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 880px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.3rem;
+    }
+
+    .panel-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .katex-preview {
+      min-height: 54px;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      margin: 0.75rem 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .keypad-tabs {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .keypad-tab {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .keypad-tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .key-btn {
+      padding: 0.5rem 0.3rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .key-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .constants-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.75rem;
+    }
+
+    .const-chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .const-chip:hover {
+      border-color: var(--gold);
+    }
+
+    /* Desmos-Style Plotter */
+    .plotter-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .plot-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .plot-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .plot-input {
+      flex: 1;
+      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    canvas#graphCanvas {
+      width: 100%;
+      height: 290px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: block;
+      cursor: crosshair;
+    }
+
+    .graph-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Single-Grid Archive */
+    .archive-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .archive-search {
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      min-width: 220px;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .archive-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .archive-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .archive-card-snippet {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Problem Generator Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-input, .field-select {
+      padding: 0.58rem 0.8rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    .scheme-box {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Revolving Planetary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 11, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .orbital-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .orbital-stage {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 1.1rem auto 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed var(--border);
+      pointer-events: none;
+    }
+
+    .ring-1 { width: 150px; height: 150px; }
+    .ring-2 { width: 220px; height: 220px; }
+    .ring-3 { width: 290px; height: 290px; }
+
+    .sun-core {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FDE047, #D97706);
+      color: #18181B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      box-shadow: 0 0 28px rgba(234, 179, 8, 0.45);
+      z-index: 2;
+    }
+
+    .planet-btn {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, background 0.15s ease;
+      z-index: 3;
+    }
+
+    .planet-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      scale: 1.12;
+    }
+
+    .domain-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .legend-item {
+      padding: 0.5rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-item:hover {
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" title="AstroDaily">
+        <span class="brand-dot"></span>
+        <span>AstroDaily</span>
+      </button>
+
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="today" id="navToday">Today</button>
+        <button class="nav-btn" data-view="workspace" id="navWorkspace">Workspace</button>
+        <button class="nav-btn" data-view="archive" id="navArchive">Archive (30)</button>
+        <button class="nav-btn" data-view="generate" id="navGenerate">Generate</button>
+      </nav>
+
+      <div class="utility-group">
+        <button class="pill-btn" id="openOrbitalBtn" title="Orbital Domain Explorer">☉ Orbits</button>
+        <button class="pill-btn" id="langToggleBtn" title="Switch Language">EN / বাংলা</button>
+        <button class="pill-btn" id="themeToggleBtn" title="Switch Theme">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContainer">
+    <!-- VIEW 1: DAILY PROBLEM STAGE -->
+    <section class="view active" id="view-today">
+      <article class="problem-card">
+        <div class="meta-row">
+          <div class="badges" id="problemBadges"></div>
+          <div class="problem-nav-arrows">
+            <button class="pill-btn" id="prevProblemBtn">← Prev</button>
+            <button class="pill-btn" id="nextProblemBtn">Next →</button>
+          </div>
+        </div>
+
+        <h1 class="problem-title" id="problemTitle"></h1>
+        <div class="problem-statement" id="problemStatement"></div>
+
+        <div class="action-row">
+          <button class="btn-secondary" id="toggleHint1Btn">Hint 1</button>
+          <button class="btn-secondary" id="toggleHint2Btn">Hint 2</button>
+          <button class="btn-secondary" id="toggleSolutionBtn">Full Solution</button>
+          <button class="btn-primary" id="openWorkspaceFromProblemBtn">Open Math Workspace</button>
+        </div>
+
+        <div class="drawer" id="drawerHint1">
+          <span class="drawer-label" id="labelHint1">Hint 1 — Physical Setup</span>
+          <div id="contentHint1"></div>
+        </div>
+
+        <div class="drawer" id="drawerHint2">
+          <span class="drawer-label" id="labelHint2">Hint 2 — Key Formula</span>
+          <div id="contentHint2"></div>
+        </div>
+
+        <div class="drawer" id="drawerSolution">
+          <span class="drawer-label" id="labelSolution">Full Solution</span>
+          <div id="contentSolution"></div>
+        </div>
+
+        <div class="quick-answer-box">
+          <input type="text" class="answer-input" id="quickAnswerInput" placeholder="Enter numerical value or scientific notation (e.g., 4.2e11)" />
+          <button class="btn-primary" id="quickCheckBtn">Check Answer</button>
+          <button class="btn-secondary" id="generateSimilarBtn">Generate Similar</button>
+          <div class="feedback-msg" id="quickFeedback"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 2: FULL-PAGE MATHEMATICAL WORKSPACE -->
+    <section class="view" id="view-workspace">
+      <div class="workspace-sticky">
+        <div class="meta-row" style="margin-bottom: 0.65rem; padding-bottom: 0.65rem;">
+          <div class="badges" id="wsProblemBadges"></div>
+          <button class="pill-btn" id="wsBackToProblemBtn">← Back to Problem</button>
+        </div>
+        <div id="wsProblemText" style="font-family: var(--font-serif); font-size: 1.05rem;"></div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span id="wsInputTitle">Symbolic & Numerical Input</span>
+            <span id="wsTargetUnit" style="font-family: var(--font-mono);"></span>
+          </div>
+
+          <input type="text" class="answer-input" id="wsAnswerInput" style="width: 100%;" placeholder="Type formula or number (e.g., sqrt(2*G*M/R) or 1.48e-5)" />
+          <div class="katex-preview" id="wsKatexPreview">$$ \text{Preview} $$</div>
+
+          <div class="keypad-tabs">
+            <button class="keypad-tab active" data-pad="roots">Roots & Powers</button>
+            <button class="keypad-tab" data-pad="calc">Calculus & Trig</button>
+            <button class="keypad-tab" data-pad="astro">Astro & Greek</button>
+          </div>
+          <div class="keypad-grid" id="keypadGrid"></div>
+
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem;">
+            <button class="btn-primary" id="wsCheckBtn">Verify Answer</button>
+            <button class="btn-secondary" id="wsClearBtn">Clear</button>
+          </div>
+          <div class="feedback-msg" id="wsFeedback"></div>
+
+          <div class="panel-title" style="margin-top: 1.25rem; margin-bottom: 0.4rem;">
+            <span>IAU Physical Constants (Click to Insert)</span>
+          </div>
+          <div class="constants-bar" id="constantsBar"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Desmos-Style Function Plotter</span>
+            <span id="cursorCoords">x: 0.00, y: 0.00</span>
+          </div>
+
+          <div class="plotter-inputs">
+            <div class="plot-row">
+              <span class="plot-swatch" style="background: #2563EB;"></span>
+              <input type="text" class="plot-input" id="fn1" value="x^2 - 4" placeholder="f(x) e.g. x^2 - 4" />
+            </div>
+            <div class="plot-row">
+              <span class="plot-swatch" style="background: #D97706;"></span>
+              <input type="text" class="plot-input" id="fn2" value="2*sin(x)" placeholder="g(x) e.g. 2*sin(x)" />
+            </div>
+            <div class="plot-row">
+              <span class="plot-swatch" style="background: #16A34A;"></span>
+              <input type="text" class="plot-input" id="fn3" value="" placeholder="h(x) optional" />
+            </div>
+          </div>
+
+          <canvas id="graphCanvas" width="460" height="290"></canvas>
+          <div class="graph-controls">
+            <div>
+              <button class="pill-btn" id="zoomInBtn">+</button>
+              <button class="pill-btn" id="zoomOutBtn">−</button>
+              <button class="pill-btn" id="resetGraphBtn">Reset</button>
+            </div>
+            <span id="zoomLabel">Scale: 40 px/unit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: UNIFIED SINGLE-GRID ARCHIVE -->
+    <section class="view" id="view-archive">
+      <div class="archive-controls">
+        <div class="filter-pills" id="archiveFilterPills"></div>
+        <input type="search" class="archive-search" id="archiveSearchInput" placeholder="Search topic, formula, or ID..." />
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
+    <!-- VIEW 4: GEMINI API OLYMPIAD PROBLEM GENERATOR -->
+    <section class="view" id="view-generate">
+      <div class="problem-card">
+        <div class="meta-row">
+          <div class="badges">
+            <span class="badge olympiad">Gemini API Problem Scheme</span>
+            <span class="badge">LocalStorage Key Only</span>
+          </div>
+        </div>
+
+        <h2 class="problem-title" id="genTitle">Generate Astrophysics Olympiad Problem</h2>
+        <div class="scheme-box" id="genSchemeDesc">
+          Conditioned on past-year BAO, BdOAA, BSO, IOAA Junior, IOAA, and USAAO problem archetypes. Your Gemini API key stays exclusively in your browser's localStorage and is never embedded in deployed source files.
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="apiKeyInput">Gemini API Key (from Google AI Studio)</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="password" class="field-input" id="apiKeyInput" style="flex: 1;" placeholder="AIzaSy..." />
+              <button class="btn-secondary" id="toggleKeyVisBtn" type="button">Show</button>
+              <button class="btn-secondary" id="saveKeyBtn" type="button">Save Key</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="genOlympiad">Target Olympiad Corpus</label>
+            <select class="field-select" id="genOlympiad">
+              <option value="BAO">Bangladesh Astro Olympiad (BAO)</option>
+              <option value="BdOAA">Bangladesh Olympiad on Astronomy & Astrophysics (BdOAA)</option>
+              <option value="BSO">Bangladesh Science Olympiad (BSO)</option>
+              <option value="IOAA Junior">IOAA Junior</option>
+              <option value="IOAA">International Olympiad on Astronomy & Astrophysics (IOAA)</option>
+              <option value="USAAO">USA Astronomy & Astrophysics Olympiad (USAAO)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="genDomain">Astrophysics Domain</label>
+            <select class="field-select" id="genDomain">
+              <option value="Stellar Astrophysics">Stellar Astrophysics</option>
+              <option value="Celestial Mechanics">Celestial Mechanics</option>
+              <option value="Cosmology & Redshift">Cosmology & Redshift</option>
+              <option value="Observational & Optics">Observational & Optics</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="genDifficulty">Difficulty Tier</label>
+            <select class="field-select" id="genDifficulty">
+              <option value="Regional / Junior">Regional / Junior</option>
+              <option value="National Final">National Final</option>
+              <option value="International / IOAA">International / IOAA</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="genLanguage">Problem Language</label>
+            <select class="field-select" id="genLanguage">
+              <option value="en">English</option>
+              <option value="bn">বাংলা (Bangla)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <button class="btn-primary" id="runGenerateBtn">Generate & Load Problem</button>
+          <span id="genStatus" style="font-size: 0.88rem; color: var(--text-muted);"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- REVOLVING PLANETARY ASTROPHYSICS MODAL -->
+  <div class="modal-backdrop" id="orbitalModal" role="dialog" aria-modal="true" aria-labelledby="orbitalHeading">
+    <div class="orbital-modal">
+      <h2 id="orbitalHeading" style="font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 0.3rem;">Astrophysics Domain Orbits</h2>
+      <p style="font-size: 0.86rem; color: var(--text-muted);">Select an orbiting astrophysical domain to jump directly into its Olympiad problem set.</p>
+
+      <div class="orbital-stage" id="orbitalStage">
+        <div class="orbit-ring ring-1"></div>
+        <div class="orbit-ring ring-2"></div>
+        <div class="orbit-ring ring-3"></div>
+        <div class="sun-core" title="Astrophysics Core">★</div>
+        <button class="planet-btn" data-domain="Stellar Astrophysics" id="planet0" title="Stellar Astrophysics">☉</button>
+        <button class="planet-btn" data-domain="Celestial Mechanics" id="planet1" title="Celestial Mechanics">☄</button>
+        <button class="planet-btn" data-domain="Cosmology & Redshift" id="planet2" title="Cosmology & Redshift">Ω</button>
+        <button class="planet-btn" data-domain="Observational & Optics" id="planet3" title="Observational & Optics">🔭</button>
+      </div>
+
+      <div class="domain-legend">
+        <button class="legend-item" data-domain="Stellar Astrophysics"><strong>☉</strong> Stellar Astrophysics</button>
+        <button class="legend-item" data-domain="Celestial Mechanics"><strong>☄</strong> Celestial Mechanics</button>
+        <button class="legend-item" data-domain="Cosmology & Redshift"><strong>Ω</strong> Cosmology & Redshift</button>
+        <button class="legend-item" data-domain="Observational & Optics"><strong>🔭</strong> Observational & Optics</button>
+      </div>
+
+      <button class="btn-primary" id="skipModalBtn" style="width: 100%;">Skip to Today's Problem</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CURATED 30-PROBLEM OLYMPIAD CORPUS (BAO, BdOAA, BSO, IOAA, USAAO)
+       ========================================================================= */
+    const CURATED_PROBLEMS = [
+      {
+        id: "BAO-01",
+        olympiad: "BAO",
+        domain: "Stellar Astrophysics",
+        difficulty: "Regional / Junior",
+        title: "Blackbody Peak Shift of a Blue Supergiant",
+        titleBn: "নীল অতিদানব নক্ষত্রের কৃষ্ণবস্তু তরঙ্গদৈর্ঘ্য সরণ",
+        statement: "A blue supergiant star has a surface effective temperature of $T = 2.90 \\times 10^4\\,\\text{K}$. Using Wien's displacement constant $b = 2.898 \\times 10^{-3}\\,\\text{m}\\cdot\\text{K}$, calculate its peak emission wavelength $\\lambda_{\\max}$ in nanometers ($\\text{nm}$).",
+        statementBn: "একটি নীল অতিদানব নক্ষত্রের পৃষ্ঠতলের কার্যকর তাপমাত্রা $T = 2.90 \\times 10^4\\,\\text{K}$। ভিনের সরণ ধ্রুবক $b = 2.898 \\times 10^{-3}\\,\\text{m}\\cdot\\text{K}$ ব্যবহার করে ন্যানোমিটার ($\\text{nm}$) এককে এর সর্বোচ্চ বিকিরণ তরঙ্গদৈর্ঘ্য $\\lambda_{\\max}$ নির্ণয় করো।",
+        hint1: "Thermal radiation from a stellar photosphere follows Planck's law, where the spectral peak shifts inversely with surface temperature.",
+        hint2: "Apply Wien's displacement law: $\\lambda_{\\max} = \\frac{b}{T}$, then convert meters to nanometers ($1\\,\\text{m} = 10^9\\,\\text{nm}$).",
+        solution: "From $\\lambda_{\\max} = \\frac{2.898 \\times 10^{-3}\\,\\text{m}\\cdot\\text{K}}{2.90 \\times 10^4\\,\\text{K}} = 9.993 \\times 10^{-8}\\,\\text{m} \\approx 100\\,\\text{nm}$ (in the extreme ultraviolet).",
+        answer: 100,
+        tolerance: 0.02,
+        unit: "nm"
+      },
+      {
+        id: "BAO-02",
+        olympiad: "BAO",
+        domain: "Celestial Mechanics",
+        difficulty: "Regional / Junior",
+        title: "Orbital Period of an Exoplanet at 4 AU",
+        titleBn: "৪ জ্যোতির্বিদ্যা একক দূরত্বে বহির্গ্রহের কক্ষীয় পর্যায়কাল",
+        statement: "An exoplanet orbits a $1.0\\,M_\\odot$ star in a circular orbit of semi-major axis $a = 4.0\\,\\text{AU}$. Determine its orbital period $P$ in Earth years.",
+        statementBn: "একটি বহির্গ্রহ $1.0\\,M_\\odot$ ভরের নক্ষত্রকে $a = 4.0\\,\\text{AU}$ অর্ধ-বৃহদাক্ষের বৃত্তাকার কক্ষপথে প্রদক্ষিণ করছে। পৃথিবীর বছরে এর কক্ষীয় পর্যায়কাল $P$ নির্ণয় করো।",
+        hint1: "Compare the exoplanet's orbit directly against Earth's orbit around the Sun ($a_\\oplus = 1\\,\\text{AU}, P_\\oplus = 1\\,\\text{yr}$).",
+        hint2: "By Kepler's third law for a $1\\,M_\\odot$ host star, $P^2 = a^3$ when $P$ is in years and $a$ is in AU.",
+        solution: "Since $M = 1\\,M_\\odot$, $P = a^{3/2} = 4.0^{3/2} = 8.0\\,\\text{years}$.",
+        answer: 8,
+        tolerance: 0.01,
+        unit: "yr"
+      },
+      {
+        id: "BAO-03",
+        olympiad: "BAO",
+        domain: "Observational & Optics",
+        difficulty: "Regional / Junior",
+        title: "Diffraction Limit of a Space Telescope",
+        titleBn: "মহাকাশ দূরবীক্ষণ যন্ত্রের অপবর্তন সীমা",
+        statement: "A space telescope has a circular primary mirror of diameter $D = 2.4\\,\\text{m}$ observing at wavelength $\\lambda = 550\\,\\text{nm}$. Compute its Rayleigh angular resolution $\\theta$ in arcseconds.",
+        statementBn: "একটি মহাকাশ দূরবীক্ষণ যন্ত্রের প্রধান দর্পণের ব্যাস $D = 2.4\\,\\text{m}$ এবং এটি $\\lambda = 550\\,\\text{nm}$ তরঙ্গদৈর্ঘ্যে পর্যবেক্ষণ করে। আর্কসেকেন্ডে এর রেলি কৌণিক রেজোলিউশন $\\theta$ নির্ণয় করো।",
+        hint1: "The diffraction limit of a circular aperture is proportional to $\\lambda / D$ in radians.",
+        hint2: "Use $\\theta = 1.22 \\frac{\\lambda}{D}$ in radians and multiply by $206265\\,\\text{arcsec/rad}$.",
+        solution: "$\\theta = 1.22 \\times \\frac{5.5 \\times 10^{-7}}{2.4} \\times 206265 \\approx 0.0577\\,\\text{arcsec}$.",
+        answer: 0.0577,
+        tolerance: 0.03,
+        unit: "arcsec"
+      },
+      {
+        id: "BAO-04",
+        olympiad: "BAO",
+        domain: "Cosmology & Redshift",
+        difficulty: "Regional / Junior",
+        title: "Hubble Flow Recession Velocity",
+        titleBn: "হাবল প্রবাহে ছায়াপথের অপসরণ বেগ",
+        statement: "A distant galaxy lies at a proper distance $d = 150\\,\\text{Mpc}$. Taking the Hubble constant as $H_0 = 70\\,\\text{km}\\,\\text{s}^{-1}\\,\\text{Mpc}^{-1}$, find its recession velocity $v$ in $\\text{km/s}$.",
+        statementBn: "একটি দূরবর্তী ছায়াপথ $d = 150\\,\\text{Mpc}$ দূরত্বে অবস্থিত। হাবল ধ্রুবক $H_0 = 70\\,\\text{km}\\,\\text{s}^{-1}\\,\\text{Mpc}^{-1}$ ধরলে এর অপসরণ বেগ $v$ ($\\text{km/s}$) নির্ণয় করো।",
+        hint1: "At low redshifts ($z \\ll 1$), cosmological expansion produces a linear proportionality between distance and recession speed.",
+        hint2: "Use Hubble's law: $v = H_0 d$.",
+        solution: "$v = 70\\,\\text{km}\\,\\text{s}^{-1}\\,\\text{Mpc}^{-1} \\times 150\\,\\text{Mpc} = 10500\\,\\text{km/s}$.",
+        answer: 10500,
+        tolerance: 0.01,
+        unit: "km/s"
+      },
+      {
+        id: "BAO-05",
+        olympiad: "BAO",
+        domain: "Stellar Astrophysics",
+        difficulty: "National Final",
+        title: "Luminosity Ratio on the Main Sequence",
+        titleBn: "প্রধান ধারার নক্ষত্রের দীপন ক্ষমতা অনুপাত",
+        statement: "Star A has twice the radius ($R_A = 2 R_B$) and twice the surface temperature ($T_A = 2 T_B$) of Star B. What is the luminosity ratio $L_A / L_B$?",
+        statementBn: "A নক্ষত্রের ব্যাসার্ধ B নক্ষত্রের দ্বিগুণ ($R_A = 2 R_B$) এবং পৃষ্ঠ তাপমাত্রাও দ্বিগুণ ($T_A = 2 T_B$)। দীপন ক্ষমতার অনুপাত $L_A / L_B$ কত?",
+        hint1: "Treat both stars as spherical blackbody radiators.",
+        hint2: "Apply the Stefan-Boltzmann luminosity relation $L = 4\\pi R^2 \\sigma T^4$.",
+        solution: "$\\frac{L_A}{L_B} = \\left(\\frac{R_A}{R_B}\\right)^2 \\left(\\frac{T_A}{T_B}\\right)^4 = 2^2 \\times 2^4 = 4 \\times 16 = 64$.",
+        answer: 64,
+        tolerance: 0.01,
+        unit: "dimensionless"
+      },
+      {
+        id: "BdOAA-01",
+        olympiad: "BdOAA",
+        domain: "Celestial Mechanics",
+        difficulty: "National Final",
+        title: "Escape Velocity from a White Dwarf",
+        titleBn: "শ্বেত বামন নক্ষত্র থেকে মুক্তিবেগ",
+        statement: "A white dwarf has mass $M = 1.0\\,M_\\odot = 1.989 \\times 10^{30}\\,\\text{kg}$ and radius $R = 6.0 \\times 10^6\\,\\text{m}$. Calculate its surface escape velocity $v_{\\text{esc}}$ in $\\text{km/s}$ ($G = 6.674 \\times 10^{-11}\\,\\text{N}\\,\\text{m}^2\\,\\text{kg}^{-2}$).",
+        statementBn: "একটি শ্বেত বামন নক্ষত্রের ভর $M = 1.0\\,M_\\odot = 1.989 \\times 10^{30}\\,\\text{kg}$ এবং ব্যাসার্ধ $R = 6.0 \\times 10^6\\,\\text{m}$। এর পৃষ্ঠ থেকে মুক্তিবেগ $v_{\\text{esc}}$ ($\\text{km/s}$) নির্ণয় করো।",
+        hint1: "Set total mechanical energy at the stellar surface equal to zero at infinity.",
+        hint2: "Use $v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}}$ and divide by $1000$ to convert $\\text{m/s}$ to $\\text{km/s}$.",
+        solution: "$v_{\\text{esc}} = \\sqrt{\\frac{2 \\times 6.674 \\times 10^{-11} \\times 1.989 \\times 10^{30}}{6.0 \\times 10^6}} \\approx 6.65 \\times 10^6\\,\\text{m/s} = 6650\\,\\text{km/s}$.",
+        answer: 6650,
+        tolerance: 0.02,
+        unit: "km/s"
+      },
+      {
+        id: "BdOAA-02",
+        olympiad: "BdOAA",
+        domain: "Stellar Astrophysics",
+        difficulty: "National Final",
+        title: "Distance Modulus of a Cepheid Variable",
+        titleBn: "সেফিড বিষমতারার দূরত্ব মডিউলাস",
+        statement: "A classical Cepheid has an apparent visual magnitude $m = 14.5$ and an absolute magnitude $M = -5.5$. Assuming zero interstellar extinction, compute its distance $d$ in parsecs ($\\text{pc}$).",
+        statementBn: "একটি ধ্রুপদী সেফিড বিষমতারার আপাত মান $m = 14.5$ এবং পরম মান $M = -5.5$। আন্তঃনাক্ষত্রিক শোষণ শূন্য ধরে পারসেক ($\\text{pc}$) এককে এর দূরত্ব $d$ নির্ণয় করো।",
+        hint1: "Five magnitudes correspond to a factor of $100$ in flux, or a factor of $10$ in distance.",
+        hint2: "Solve $m - M = 5 \\log_{10}(d / 10\\,\\text{pc})$ for $d$.",
+        solution: "$m - M = 20 = 5 \\log_{10}(d/10) \\implies \\log_{10}(d/10) = 4 \\implies d = 10^5\\,\\text{pc} = 100000\\,\\text{pc}$.",
+        answer: 100000,
+        tolerance: 0.01,
+        unit: "pc"
+      },
+      {
+        id: "BdOAA-03",
+        olympiad: "BdOAA",
+        domain: "Cosmology & Redshift",
+        difficulty: "National Final",
+        title: "Scale Factor at High Redshift",
+        titleBn: "উচ্চ লোহিত সরণে মহাবিশ্বের স্কেল ফ্যাক্টর",
+        statement: "A quasar is observed at spectroscopic redshift $z = 4.0$. What was the cosmic scale factor $a(t)$ at the time the observed photons were emitted (normalized so $a_0 = 1$ today)?",
+        statementBn: "একটি কোয়াসারের বর্ণালীগত লোহিত সরণ $z = 4.0$। পর্যবেক্ষিত ফোটন নিঃসরণের সময় মহাবিশ্বের স্কেল ফ্যাক্টর $a(t)$ কত ছিল (যেখানে বর্তমানে $a_0 = 1$)?",
+        hint1: "Photon wavelengths stretch directly in proportion to the cosmic scale factor.",
+        hint2: "Use $1 + z = \\frac{a_0}{a(t)} = \\frac{1}{a(t)}$.",
+        solution: "$a(t) = \\frac{1}{1 + z} = \\frac{1}{1 + 4.0} = 0.20$.",
+        answer: 0.2,
+        tolerance: 0.01,
+        unit: "dimensionless"
+      },
+      {
+        id: "BdOAA-04",
+        olympiad: "BdOAA",
+        domain: "Observational & Optics",
+        difficulty: "National Final",
+        title: "Transit Depth of a Hot Jupiter",
+        titleBn: "হট জুপিটারের ট্রানজিট গভীরতা",
+        statement: "A gas giant of radius $R_p = 0.10\\,R_\\odot$ transits across the disk of a Sun-like star ($R_* = 1.0\\,R_\\odot$). Calculate the fractional flux drop $\\Delta F / F$ in percent ($\\%$).",
+        statementBn: "$R_p = 0.10\\,R_\\odot$ ব্যাসার্ধের একটি গ্যাসীয় গ্রহ সূর্যের মতো একটি নক্ষত্রের ($R_* = 1.0\\,R_\\odot$) সামনে দিয়ে অতিক্রম করে। শতকরা হার ($\\%$) এককে আপেক্ষিক দীপ্তি হ্রাস $\\Delta F / F$ নির্ণয় করো।",
+        hint1: "Assuming uniform surface brightness, the blocked flux equals the ratio of projected disk areas.",
+        hint2: "Use $\\frac{\\Delta F}{F} = \\left(\\frac{R_p}{R_*}\\right)^2 \\times 100\\%$.",
+        solution: "$\\frac{\\Delta F}{F} = (0.10)^2 \\times 100\\% = 0.01 \\times 100\\% = 1.0\\%$.",
+        answer: 1.0,
+        tolerance: 0.01,
+        unit: "%"
+      },
+      {
+        id: "BdOAA-05",
+        olympiad: "BdOAA",
+        domain: "Celestial Mechanics",
+        difficulty: "International / IOAA",
+        title: "Hohmann Transfer Semi-Major Axis",
+        titleBn: "হোম্যান স্থানান্তর কক্ষপথের অর্ধ-বৃহদাক্ষ",
+        statement: "A spacecraft transfers from Earth's circular orbit ($r_1 = 1.0\\,\\text{AU}$) to Mars's circular orbit ($r_2 = 1.52\\,\\text{AU}$) via a minimum-energy Hohmann transfer ellipse. Find the transfer orbit's semi-major axis $a_t$ in $\\text{AU}$.",
+        statementBn: "একটি মহাকাশযান পৃথিবীর বৃত্তাকার কক্ষপথ ($r_1 = 1.0\\,\\text{AU}$) থেকে মঙ্গলের বৃত্তাকার কক্ষপথে ($r_2 = 1.52\\,\\text{AU}$) ন্যূনতম শক্তির হোম্যান স্থানান্তর উপবৃত্তে যাত্রা করে। স্থানান্তর কক্ষপথের অর্ধ-বৃহদাক্ষ $a_t$ ($\\text{AU}$) নির্ণয় করো।",
+        hint1: "The transfer ellipse is tangent to the inner orbit at perihelion and the outer orbit at aphelion.",
+        hint2: "The major axis equals $r_1 + r_2$, so $a_t = \\frac{r_1 + r_2}{2}$.",
+        solution: "$a_t = \\frac{1.0 + 1.52}{2} = 1.26\\,\\text{AU}$.",
+        answer: 1.26,
+        tolerance: 0.01,
+        unit: "AU"
+      },
+      {
+        id: "BSO-01",
+        olympiad: "BSO",
+        domain: "Observational & Optics",
+        difficulty: "Regional / Junior",
+        title: "Stellar Parallax Distance",
+        titleBn: "নাক্ষত্রিক লম্বন দূরত্ব",
+        statement: "Proxima Centauri exhibits an annual trigonometric parallax angle of $p = 0.768\\,\\text{arcsec}$. Calculate its distance $d$ in parsecs ($\\text{pc}$).",
+        statementBn: "প্রক্সিমা সেন্টরাই নক্ষত্রের বার্ষিক ত্রিকোণমিতিক লম্বন কোণ $p = 0.768\\,\\text{arcsec}$। পারসেক ($\\text{pc}$) এককে এর দূরত্ব $d$ নির্ণয় করো।",
+        hint1: "One parsec is defined as the distance at which 1 AU subtends 1 arcsecond.",
+        hint2: "Use $d(\\text{pc}) = \\frac{1}{p(\\text{arcsec})}$.",
+        solution: "$d = \\frac{1}{0.768} \\approx 1.302\\,\\text{pc}$.",
+        answer: 1.302,
+        tolerance: 0.02,
+        unit: "pc"
+      },
+      {
+        id: "BSO-02",
+        olympiad: "BSO",
+        domain: "Stellar Astrophysics",
+        difficulty: "Regional / Junior",
+        title: "Solar Mass-Loss Rate from Luminosity",
+        titleBn: "দীপন ক্ষমতা থেকে সূর্যের ভর হ্রাসের হার",
+        statement: "The Sun radiates at luminosity $L_\\odot = 3.828 \\times 10^{26}\\,\\text{W}$. Using $E = \\Delta m c^2$ with $c = 3.00 \\times 10^8\\,\\text{m/s}$, compute how many billion kilograms ($10^9\\,\\text{kg}$) of mass the Sun converts into radiation each second.",
+        statementBn: "সূর্যের দীপন ক্ষমতা $L_\\odot = 3.828 \\times 10^{26}\\,\\text{W}$। $E = \\Delta m c^2$ ব্যবহার করে প্রতি সেকেন্ডে সূর্য কত বিলিয়ন কিলোগ্রাম ($10^9\\,\\text{kg}$) ভর বিকিরণে রূপান্তরিত করে তা নির্ণয় করো।",
+        hint1: "Power is energy radiated per unit time: $L_\\odot = \\frac{dE}{dt} = c^2 \\frac{dm}{dt}$.",
+        hint2: "Compute $\\frac{dm}{dt} = \\frac{L_\\odot}{c^2}$ in $\\text{kg/s}$, then divide by $10^9$.",
+        solution: "$\\frac{dm}{dt} = \\frac{3.828 \\times 10^{26}}{9.00 \\times 10^{16}} = 4.253 \\times 10^9\\,\\text{kg/s} = 4.253$ billion kg/s.",
+        answer: 4.253,
+        tolerance: 0.02,
+        unit: "10^9 kg/s"
+      },
+      {
+        id: "BSO-03",
+        olympiad: "BSO",
+        domain: "Celestial Mechanics",
+        difficulty: "Regional / Junior",
+        title: "Synodic Period of Mars",
+        titleBn: "মঙ্গল গ্রহের যুতি পর্যায়কাল",
+        statement: "Earth's sidereal orbital period is $P_\\oplus = 365.25\\,\\text{days}$ and Mars's sidereal orbital period is $P_M = 687.0\\,\\text{days}$. Find the synodic period $S$ of Mars in days.",
+        statementBn: "পৃথিবীর নাক্ষত্রিক পর্যায়কাল $P_\\oplus = 365.25\\,\\text{days}$ এবং মঙ্গলের নাক্ষত্রিক পর্যায়কাল $P_M = 687.0\\,\\text{days}$। দিন এককে মঙ্গলের যুতি পর্যায়কাল $S$ নির্ণয় করো।",
+        hint1: "Earth laps Mars once every synodic period because Earth has the higher angular velocity.",
+        hint2: "Use $\\frac{1}{S} = \\frac{1}{P_\\oplus} - \\frac{1}{P_M}$.",
+        solution: "$\\frac{1}{S} = \\frac{1}{365.25} - \\frac{1}{687.0} \\implies S \\approx 779.9\\,\\text{days}$.",
+        answer: 779.9,
+        tolerance: 0.02,
+        unit: "days"
+      },
+      {
+        id: "BSO-04",
+        olympiad: "BSO",
+        domain: "Observational & Optics",
+        difficulty: "Regional / Junior",
+        title: "Light-Gathering Power Ratio",
+        titleBn: "আলো সংগ্রহ ক্ষমতার অনুপাত",
+        statement: "An observatory upgrades from a $0.50\\,\\text{m}$ diameter reflector to a $2.50\\,\\text{m}$ diameter reflector. By what factor does its light-gathering power increase?",
+        statementBn: "একটি মানমন্দির $0.50\\,\\text{m}$ ব্যাসের প্রতিফলক থেকে $2.50\\,\\text{m}$ ব্যাসের প্রতিফলকে উন্নীত করা হলো। এর আলো সংগ্রহ ক্ষমতা কত গুণ বৃদ্ধি পাবে?",
+        hint1: "Light-gathering power scales with the collecting area of the primary aperture.",
+        hint2: "Compute $\\left(\\frac{D_2}{D_1}\\right)^2$.",
+        solution: "$\\left(\\frac{2.50}{0.50}\\right)^2 = 5^2 = 25$.",
+        answer: 25,
+        tolerance: 0.01,
+        unit: "factor"
+      },
+      {
+        id: "BSO-05",
+        olympiad: "BSO",
+        domain: "Cosmology & Redshift",
+        difficulty: "Regional / Junior",
+        title: "Doppler Shift of the H-alpha Line",
+        titleBn: "হাইড্রোজেন আলফা রেখার ডপলার সরণ",
+        statement: "The laboratory rest wavelength of the Hydrogen-alpha ($\\text{H}\\alpha$) transition is $\\lambda_0 = 656.3\\,\\text{nm}$. In a galaxy's spectrum, this line is observed at $\\lambda = 662.9\\,\\text{nm}$. Calculate the redshift $z$.",
+        statementBn: "হাইড্রোজেন আলফা ($\\text{H}\\alpha$) রেখার স্থির তরঙ্গদৈর্ঘ্য $\\lambda_0 = 656.3\\,\\text{nm}$। একটি ছায়াপথের বর্ণালীতে এই রেখাটি $\\lambda = 662.9\\,\\text{nm}$ অবস্থানে দেখা গেলে লোহিত সরণ $z$ নির্ণয় করো।",
+        hint1: "Redshift measures the fractional change in wavelength.",
+        hint2: "Use $z = \\frac{\\lambda - \\lambda_0}{\\lambda_0}$.",
+        solution: "$z = \\frac{662.9 - 656.3}{656.3} = \\frac{6.6}{656.3} \\approx 0.01006$.",
+        answer: 0.01006,
+        tolerance: 0.02,
+        unit: "dimensionless"
+      },
+      {
+        id: "IOAA-JR-01",
+        olympiad: "IOAA Junior",
+        domain: "Celestial Mechanics",
+        difficulty: "Regional / Junior",
+        title: "Circular Orbital Speed in Low Earth Orbit",
+        titleBn: "নিম্ন ভূ-কক্ষপথে বৃত্তাকার কক্ষীয় বেগ",
+        statement: "A satellite orbits Earth at an altitude $h = 400\\,\\text{km}$ above the surface ($R_\\oplus = 6371\\,\\text{km}$, $GM_\\oplus = 3.986 \\times 10^{14}\\,\\text{m}^3\\,\\text{s}^{-2}$). Compute its orbital speed $v$ in $\\text{km/s}$.",
+        statementBn: "একটি কৃত্রিম উপগ্রহ ভূপৃষ্ঠ থেকে $h = 400\\,\\text{km}$ উচ্চতায় পৃথিবীকে প্রদক্ষিণ করছে। এর কক্ষীয় বেগ $v$ ($\\text{km/s}$) নির্ণয় করো।",
+        hint1: "The orbital radius from Earth's center is $r = R_\\oplus + h$.",
+        hint2: "Equate centripetal acceleration to gravity: $v = \\sqrt{\\frac{GM_\\oplus}{R_\\oplus + h}}$.",
+        solution: "$r = 6.771 \\times 10^6\\,\\text{m} \\implies v = \\sqrt{\\frac{3.986 \\times 10^{14}}{6.771 \\times 10^6}} \\approx 7672\\,\\text{m/s} = 7.672\\,\\text{km/s}$.",
+        answer: 7.672,
+        tolerance: 0.02,
+        unit: "km/s"
+      },
+      {
+        id: "IOAA-JR-02",
+        olympiad: "IOAA Junior",
+        domain: "Observational & Optics",
+        difficulty: "Regional / Junior",
+        title: "Magnitude Difference of Two Stars",
+        titleBn: "দুটি নক্ষত্রের আপাত মানের পার্থক্য",
+        statement: "Star 1 is $100$ times brighter in apparent flux than Star 2. What is the magnitude difference $m_2 - m_1$?",
+        statementBn: "১ নম্বর নক্ষত্রের আপাত প্রবাহ ২ নম্বর নক্ষত্রের চেয়ে $100$ গুণ বেশি। এদের আপাত মানের পার্থক্য $m_2 - m_1$ কত?",
+        hint1: "Pogson's ratio defines the astronomical magnitude scale logarithmically.",
+        hint2: "Apply $m_2 - m_1 = 2.5 \\log_{10}(F_1 / F_2)$.",
+        solution: "$m_2 - m_1 = 2.5 \\log_{10}(100) = 2.5 \\times 2 = 5.0$.",
+        answer: 5.0,
+        tolerance: 0.01,
+        unit: "mag"
+      },
+      {
+        id: "IOAA-JR-03",
+        olympiad: "IOAA Junior",
+        domain: "Stellar Astrophysics",
+        difficulty: "National Final",
+        title: "Main-Sequence Lifetime Scaling",
+        titleBn: "প্রধান ধারার নক্ষত্রের জীবনকাল স্কেলিং",
+        statement: "Assuming stellar luminosity scales as $L \\propto M^{3.5}$ and available nuclear fuel scales as $M$, estimate the main-sequence lifetime in billion years ($\\text{Gyr}$) of a $2.0\\,M_\\odot$ star, given the Sun's main-sequence lifetime is $10\\,\\text{Gyr}$.",
+        statementBn: "নক্ষত্রের দীপন ক্ষমতা $L \\propto M^{3.5}$ এবং জ্বালানি $M$ এর সমানুপাতিক ধরে, সূর্যের জীবনকাল $10\\,\\text{Gyr}$ হলে $2.0\\,M_\\odot$ ভরের নক্ষত্রের জীবনকাল কত বিলিয়ন বছর ($\\text{Gyr}$)?",
+        hint1: "Lifetime equals available energy divided by luminosity: $\\tau \\propto M / L$.",
+        hint2: "Use $\\tau = 10\\,\\text{Gyr} \\times (M / M_\\odot)^{-2.5}$.",
+        solution: "$\\tau = 10 \\times 2^{-2.5} = \\frac{10}{4\\sqrt{2}} \\approx 1.768\\,\\text{Gyr}$.",
+        answer: 1.768,
+        tolerance: 0.02,
+        unit: "Gyr"
+      },
+      {
+        id: "IOAA-JR-04",
+        olympiad: "IOAA Junior",
+        domain: "Observational & Optics",
+        difficulty: "National Final",
+        title: "Meridian Altitude at Dhaka",
+        titleBn: "ঢাকায় মধ্যরেখা উচ্চতা নির্ণয়",
+        statement: "From Dhaka (latitude $\\phi = +23.8^\\circ\\,\\text{N}$), a star with declination $\\delta = +43.8^\\circ$ crosses the local upper meridian north of the zenith. What is its altitude $h$ above the northern horizon in degrees?",
+        statementBn: "ঢাকা থেকে (অক্ষাংশ $\\phi = +23.8^\\circ\\,\\text{N}$) $\\delta = +43.8^\\circ$ বিষুবলম্বের একটি নক্ষত্র সুবিন্দুর উত্তরে মধ্যরেখা অতিক্রম করে। উত্তর দিগন্ত থেকে এর উন্নতি কোণ $h$ ডিগ্রিতে নির্ণয় করো।",
+        hint1: "Zenith distance is $z = |\\phi - \\delta|$ when the object transits on the meridian.",
+        hint2: "Altitude is $h = 90^\\circ - |\\phi - \\delta|$.",
+        solution: "$z = |23.8^\\circ - 43.8^\\circ| = 20.0^\\circ \\implies h = 90^\\circ - 20.0^\\circ = 70.0^\\circ$.",
+        answer: 70.0,
+        tolerance: 0.01,
+        unit: "deg"
+      },
+      {
+        id: "IOAA-JR-05",
+        olympiad: "IOAA Junior",
+        domain: "Celestial Mechanics",
+        difficulty: "National Final",
+        title: "Maximum Elongation of Venus",
+        titleBn: "শুক্র গ্রহের সর্বোচ্চ দ্রাঘন কোণ",
+        statement: "Approximating Earth's orbit ($a_\\oplus = 1.00\\,\\text{AU}$) and Venus's orbit ($a_V = 0.723\\,\\text{AU}$) as coplanar circles, compute the maximum elongation angle $\\epsilon_{\\max}$ of Venus in degrees.",
+        statementBn: "পৃথিবী ($a_\\oplus = 1.00\\,\\text{AU}$) ও শুক্রের ($a_V = 0.723\\,\\text{AU}$) কক্ষপথকে সমতলীয় বৃত্ত ধরে শুক্র গ্রহের সর্বোচ্চ দ্রাঘন কোণ $\\epsilon_{\\max}$ ডিগ্রিতে নির্ণয় করো।",
+        hint1: "At greatest elongation, the line of sight from Earth to Venus is tangent to Venus's circular orbit.",
+        hint2: "In the right triangle Sun-Venus-Earth, $\\sin(\\epsilon_{\\max}) = \\frac{a_V}{a_\\oplus}$.",
+        solution: "$\\epsilon_{\\max} = \\arcsin(0.723) \\approx 46.3^\\circ$.",
+        answer: 46.3,
+        tolerance: 0.02,
+        unit: "deg"
+      },
+      {
+        id: "IOAA-01",
+        olympiad: "IOAA",
+        domain: "Stellar Astrophysics",
+        difficulty: "International / IOAA",
+        title: "Schwarzschild Radius of a Stellar-Mass Black Hole",
+        titleBn: "নাক্ষত্রিক ভরের কৃষ্ণগহ্বরের শোয়ার্জশিল্ড ব্যাসার্ধ",
+        statement: "Calculate the Schwarzschild radius $R_s$ in kilometers ($\\text{km}$) of a non-rotating black hole of mass $M = 10\\,M_\\odot$ ($G = 6.674 \\times 10^{-11}\\,\\text{SI}$, $M_\\odot = 1.989 \\times 10^{30}\\,\\text{kg}$, $c = 2.998 \\times 10^8\\,\\text{m/s}$).",
+        statementBn: "$M = 10\\,M_\\odot$ ভরের একটি অঘূর্ণায়মান কৃষ্ণগহ্বরের শোয়ার্জশিল্ড ব্যাসার্ধ $R_s$ কিলোমিটার ($\\text{km}$) এককে নির্ণয় করো।",
+        hint1: "The event horizon occurs where the classical escape speed equals the speed of light $c$.",
+        hint2: "Use $R_s = \\frac{2GM}{c^2}$ and convert meters to kilometers.",
+        solution: "$R_s = \\frac{2 \\times 6.674 \\times 10^{-11} \\times 1.989 \\times 10^{31}}{(2.998 \\times 10^8)^2} \\approx 29540\\,\\text{m} = 29.54\\,\\text{km}$.",
+        answer: 29.54,
+        tolerance: 0.02,
+        unit: "km"
+      },
+      {
+        id: "IOAA-02",
+        olympiad: "IOAA",
+        domain: "Celestial Mechanics",
+        difficulty: "International / IOAA",
+        title: "Virial Theorem Kinetic Energy of a Star Cluster",
+        titleBn: "নক্ষত্রগুচ্ছের ভিরিয়াল উপপাদ্য ও গতিশক্তি",
+        statement: "A relaxed globular cluster has total gravitational potential energy $U = -4.8 \\times 10^{43}\\,\\text{J}$. According to the scalar virial theorem, find its total internal kinetic energy $K$ in units of $10^{43}\\,\\text{J}$.",
+        statementBn: "একটি সাম্যাবস্থায় থাকা বর্তুলাকার নক্ষত্রগুচ্ছের মোট মহাকর্ষীয় বিভব শক্তি $U = -4.8 \\times 10^{43}\\,\\text{J}$। ভিরিয়াল উপপাদ্য অনুযায়ী এর মোট অভ্যন্তরীণ গতিশক্তি $K$ ($10^{43}\\,\\text{J}$ এককে) নির্ণয় করো।",
+        hint1: "For an inverse-square central force in steady state, time-averaged kinetic and potential energies obey a fixed ratio.",
+        hint2: "Apply the virial relation $2K + U = 0 \\implies K = -\\frac{U}{2}$.",
+        solution: "$K = -\\frac{-4.8 \\times 10^{43}}{2} = 2.4 \\times 10^{43}\\,\\text{J}$, so $2.4$ in units of $10^{43}\\,\\text{J}$.",
+        answer: 2.4,
+        tolerance: 0.01,
+        unit: "10^43 J"
+      },
+      {
+        id: "IOAA-03",
+        olympiad: "IOAA",
+        domain: "Cosmology & Redshift",
+        difficulty: "International / IOAA",
+        title: "Critical Density of a Flat Universe",
+        titleBn: "সমতল মহাবিশ্বের সংকট ঘনত্ব",
+        statement: "Using $H_0 = 70\\,\\text{km}\\,\\text{s}^{-1}\\,\\text{Mpc}^{-1}$ ($1\\,\\text{Mpc} = 3.086 \\times 10^{22}\\,\\text{m}$) and $G = 6.674 \\times 10^{-11}\\,\\text{SI}$, calculate the critical density $\\rho_c$ of the universe in units of $10^{-27}\\,\\text{kg}\\,\\text{m}^{-3}$.",
+        statementBn: "$H_0 = 70\\,\\text{km}\\,\\text{s}^{-1}\\,\\text{Mpc}^{-1}$ ধরলে সমতল মহাবিশ্বের সংকট ঘনত্ব $\\rho_c$ ($10^{-27}\\,\\text{kg}\\,\\text{m}^{-3}$ এককে) নির্ণয় করো।",
+        hint1: "Set spatial curvature $k = 0$ in the Friedmann equation.",
+        hint2: "Use $\\rho_c = \\frac{3 H_0^2}{8\\pi G}$ after converting $H_0$ to $\\text{s}^{-1}$.",
+        solution: "$H_0 = \\frac{70000}{3.086 \\times 10^{22}} = 2.268 \\times 10^{-18}\\,\\text{s}^{-1} \\implies \\rho_c = \\frac{3(2.268 \\times 10^{-18})^2}{8\\pi(6.674 \\times 10^{-11})} \\approx 9.20 \\times 10^{-27}\\,\\text{kg}\\,\\text{m}^{-3}$.",
+        answer: 9.20,
+        tolerance: 0.02,
+        unit: "10^-27 kg/m^3"
+      },
+      {
+        id: "IOAA-04",
+        olympiad: "IOAA",
+        domain: "Observational & Optics",
+        difficulty: "International / IOAA",
+        title: "CMB Peak Frequency from Temperature",
+        titleBn: "মহাজাগতিক অণুতরঙ্গ পটভূমির তাপমাত্রা ও তরঙ্গদৈর্ঘ্য",
+        statement: "The Cosmic Microwave Background (CMB) has a blackbody temperature $T_0 = 2.725\\,\\text{K}$. Using $b = 2.898 \\times 10^{-3}\\,\\text{m}\\cdot\\text{K}$, determine the peak wavelength $\\lambda_{\\max}$ of the CMB spectrum in millimeters ($\\text{mm}$).",
+        statementBn: "মহাজাগতিক অণুতরঙ্গ পটভূমির (CMB) তাপমাত্রা $T_0 = 2.725\\,\\text{K}$। মিলিমিটার ($\\text{mm}$) এককে CMB বর্ণালীর সর্বোচ্চ বিকিরণ তরঙ্গদৈর্ঘ্য $\\lambda_{\\max}$ নির্ণয় করো।",
+        hint1: "The CMB is the most precise blackbody spectrum measured in nature.",
+        hint2: "Compute $\\lambda_{\\max} = \\frac{b}{T_0}$ and convert meters to millimeters ($1\\,\\text{m} = 1000\\,\\text{mm}$).",
+        solution: "$\\lambda_{\\max} = \\frac{2.898 \\times 10^{-3}}{2.725} = 1.063 \\times 10^{-3}\\,\\text{m} = 1.063\\,\\text{mm}$.",
+        answer: 1.063,
+        tolerance: 0.02,
+        unit: "mm"
+      },
+      {
+        id: "IOAA-05",
+        olympiad: "IOAA",
+        domain: "Stellar Astrophysics",
+        difficulty: "International / IOAA",
+        title: "Eddington Luminosity of an Accreting Neutron Star",
+        titleBn: "নিউট্রন নক্ষত্রের এডিংটন দীপন ক্ষমতা",
+        statement: "The Eddington luminosity limit for pure ionized hydrogen is $L_{\\text{Edd}} \\approx 1.26 \\times 10^{31} (M / M_\\odot)\\,\\text{W}$. Calculate $L_{\\text{Edd}}$ in units of $10^{31}\\,\\text{W}$ for a $1.4\\,M_\\odot$ neutron star.",
+        statementBn: "বিশুদ্ধ আয়নিত হাইড্রোজেনের জন্য এডিংটন দীপন সীমা $L_{\\text{Edd}} \\approx 1.26 \\times 10^{31} (M / M_\\odot)\\,\\text{W}$। $1.4\\,M_\\odot$ ভরের একটি নিউট্রন নক্ষত্রের জন্য $10^{31}\\,\\text{W}$ এককে $L_{\\text{Edd}}$ নির্ণয় করো।",
+        hint1: "Outward radiation pressure on free electrons balances inward gravitational pull on protons.",
+        hint2: "Multiply $1.26$ by $1.4$.",
+        solution: "$L_{\\text{Edd}} = 1.26 \\times 1.4 \\times 10^{31}\\,\\text{W} = 1.764 \\times 10^{31}\\,\\text{W}$.",
+        answer: 1.764,
+        tolerance: 0.02,
+        unit: "10^31 W"
+      },
+      {
+        id: "USAAO-01",
+        olympiad: "USAAO",
+        domain: "Celestial Mechanics",
+        difficulty: "National Final",
+        title: "Spectroscopic Binary Total Mass",
+        titleBn: "বর্ণালীগত যুগ্ম নক্ষত্রের মোট ভর",
+        statement: "Two stars in a circular face-on binary system orbit their common center of mass with period $P = 2.0\\,\\text{yr}$ and separation $a = 4.0\\,\\text{AU}$. Find the total mass $M_1 + M_2$ of the system in solar masses ($M_\\odot$).",
+        statementBn: "একটি বৃত্তাকার যুগ্ম নক্ষত্র ব্যবস্থায় দুটি নক্ষত্র $P = 2.0\\,\\text{yr}$ পর্যায়কালে এবং $a = 4.0\\,\\text{AU}$ ব্যবধানে পরস্পরকে প্রদক্ষিণ করে। সৌর ভর ($M_\\odot$) এককে ব্যবস্থাটির মোট ভর $M_1 + M_2$ নির্ণয় করো।",
+        hint1: "Use Newton's generalized form of Kepler's third law in astronomical units.",
+        hint2: "In units of $M_\\odot$, $\\text{AU}$, and $\\text{yr}$, $M_1 + M_2 = \\frac{a^3}{P^2}$.",
+        solution: "$M_1 + M_2 = \\frac{4.0^3}{2.0^2} = \\frac{64}{4} = 16.0\\,M_\\odot$.",
+        answer: 16.0,
+        tolerance: 0.01,
+        unit: "M_sun"
+      },
+      {
+        id: "USAAO-02",
+        olympiad: "USAAO",
+        domain: "Cosmology & Redshift",
+        difficulty: "International / IOAA",
+        title: "CMB Temperature at Redshift z = 9",
+        titleBn: "z = 9 লোহিত সরণে CMB তাপমাত্রা",
+        statement: "Given the present CMB temperature $T_0 = 2.725\\,\\text{K}$, what was the CMB radiation temperature $T(z)$ at redshift $z = 9.0$ in Kelvin ($\\text{K}$)?",
+        statementBn: "বর্তমান CMB তাপমাত্রা $T_0 = 2.725\\,\\text{K}$ হলে $z = 9.0$ লোহিত সরণে CMB বিকিরণের তাপমাত্রা $T(z)$ কেলভিন ($\\text{K}$) এককে কত ছিল?",
+        hint1: "Adiabatic expansion preserves the blackbody spectral shape while scaling photon energies by $1/(1+z)$.",
+        hint2: "Apply $T(z) = T_0 (1 + z)$.",
+        solution: "$T(9) = 2.725 \\times (1 + 9.0) = 27.25\\,\\text{K}$.",
+        answer: 27.25,
+        tolerance: 0.01,
+        unit: "K"
+      },
+      {
+        id: "USAAO-03",
+        olympiad: "USAAO",
+        domain: "Observational & Optics",
+        difficulty: "National Final",
+        title: "21-cm Hydrogen Line Velocity Shift",
+        titleBn: "২১-সেমি হাইড্রোজেন রেখার বেগ সরণ",
+        statement: "Neutral hydrogen emits at rest frequency $\\nu_0 = 1420.406\\,\\text{MHz}$. A galactic HI cloud is observed at $\\nu = 1419.406\\,\\text{MHz}$. Compute its radial recession velocity $v$ in $\\text{km/s}$ ($c = 2.998 \\times 10^5\\,\\text{km/s}$).",
+        statementBn: "নিরপেক্ষ হাইড্রোজেন $\\nu_0 = 1420.406\\,\\text{MHz}$ স্থির কম্পাঙ্কে বিকিরণ করে। একটি ছায়াপথীয় মেঘ $\\nu = 1419.406\\,\\text{MHz}$ কম্পাঙ্কে পর্যবেক্ষিত হলে এর ব্যাসার্ধীয় অপসরণ বেগ $v$ ($\\text{km/s}$) নির্ণয় করো।",
+        hint1: "Lower observed frequency corresponds to redshift ($v > 0$).",
+        hint2: "Use the non-relativistic Doppler relation $\\frac{v}{c} = \\frac{\\nu_0 - \\nu}{\\nu_0}$.",
+        solution: "$v = 2.998 \\times 10^5 \\times \\frac{1.000}{1420.406} \\approx 211.1\\,\\text{km/s}$.",
+        answer: 211.1,
+        tolerance: 0.02,
+        unit: "km/s"
+      },
+      {
+        id: "USAAO-04",
+        olympiad: "USAAO",
+        domain: "Stellar Astrophysics",
+        difficulty: "International / IOAA",
+        title: "Jeans Mass Scaling with Temperature",
+        titleBn: "তাপমাত্রার সাথে জিন্স ভরের পরিবর্তন",
+        statement: "In a molecular cloud of uniform density $\\rho$, the Jeans mass scales as $M_J \\propto T^{3/2} \\rho^{-1/2}$. If a region warms from $10\\,\\text{K}$ to $40\\,\\text{K}$ at constant density, by what factor does $M_J$ increase?",
+        statementBn: "সুষম ঘনত্ব $\\rho$ বিশিষ্ট আণবিক মেঘে জিন্স ভর $M_J \\propto T^{3/2} \\rho^{-1/2}$ অনুযায়ী পরিবর্তিত হয়। স্থির ঘনত্বে তাপমাত্রা $10\\,\\text{K}$ থেকে $40\\,\\text{K}$ হলে $M_J$ কত গুণ বৃদ্ধি পাবে?",
+        hint1: "Hold $\\rho$ constant and evaluate the temperature power law.",
+        hint2: "Compute $(T_2 / T_1)^{3/2}$.",
+        solution: "$\\left(\\frac{40}{10}\\right)^{3/2} = 4^{3/2} = 8$.",
+        answer: 8,
+        tolerance: 0.01,
+        unit: "factor"
+      },
+      {
+        id: "USAAO-05",
+        olympiad: "USAAO",
+        domain: "Celestial Mechanics",
+        difficulty: "International / IOAA",
+        title: "Roche Limit for a Fluid Satellite",
+        titleBn: "তরল উপগ্রহের জন্য রোশ সীমা",
+        statement: "A fluid moon with mean density $\\rho_m = 1.0\\,\\text{g/cm}^3$ orbits a giant planet of radius $R_p = 7.0 \\times 10^4\\,\\text{km}$ and mean density $\\rho_p = 1.0\\,\\text{g/cm}^3$. Using the fluid Roche limit formula $d_R = 2.44 R_p (\\rho_p / \\rho_m)^{1/3}$, find $d_R$ in units of $10^5\\,\\text{km}$.",
+        statementBn: "$\\rho_m = 1.0\\,\\text{g/cm}^3$ গড় ঘনত্বের একটি উপগ্রহ $R_p = 7.0 \\times 10^4\\,\\text{km}$ ব্যাসার্ধ ও $\\rho_p = 1.0\\,\\text{g/cm}^3$ ঘনত্বের গ্রহকে প্রদক্ষিণ করছে। রোশ সীমা $d_R$ ($10^5\\,\\text{km}$ এককে) নির্ণয় করো।",
+        hint1: "Tidal disruption occurs when planetary tidal forces overcome the satellite's self-gravity.",
+        hint2: "Evaluate $d_R = 2.44 \\times 7.0 \\times 10^4\\,\\text{km}$ and express in $10^5\\,\\text{km}$.",
+        solution: "$d_R = 2.44 \\times 0.70 \\times 10^5\\,\\text{km} = 1.708 \\times 10^5\\,\\text{km}$.",
+        answer: 1.708,
+        tolerance: 0.02,
+        unit: "10^5 km"
+      }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & STORAGE
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      THEME: "astrodaily_theme",
+      LANG: "astrodaily_lang",
+      SOLVED: "astrodaily_solved_ids",
+      CUSTOM: "astrodaily_custom_problems",
+      API_KEY: "astrodaily_gemini_key",
+      MODAL_SEEN: "astrodaily_modal_seen"
+    };
+
+    let state = {
+      theme: localStorage.getItem(STORAGE_KEYS.THEME) || "light",
+      lang: localStorage.getItem(STORAGE_KEYS.LANG) || "en",
+      solvedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.SOLVED) || "[]")),
+      customProblems: JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM) || "[]"),
+      currentIndex: 0,
+      activeView: "today",
+      archiveFilter: "ALL",
+      archiveQuery: "",
+      activeKeypad: "roots",
+      graphScale: 40,
+      graphOffsetX: 0,
+      graphOffsetY: 0
+    };
+
+    function allProblems() {
+      return [...CURATED_PROBLEMS, ...state.customProblems];
+    }
+
+    function currentProblem() {
+      const list = allProblems();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      return list[state.currentIndex];
+    }
+
+    /* =========================================================================
+       3. UI LABELS (BILINGUAL EN / BN)
+       ========================================================================= */
+    const I18N = {
+      en: {
+        today: "Today",
+        workspace: "Workspace",
+        archive: "Archive",
+        generate: "Generate",
+        orbits: "☉ Orbits",
+        prev: "← Prev",
+        next: "Next →",
+        hint1: "Hint 1",
+        hint2: "Hint 2",
+        solution: "Full Solution",
+        openWs: "Open Math Workspace",
+        check: "Check Answer",
+        genSim: "Generate Similar",
+        backProb: "← Back to Problem",
+        skipModal: "Skip to Today's Problem",
+        orbitalHeading: "Astrophysics Domain Orbits",
+        genTitle: "Generate Astrophysics Olympiad Problem",
+        runGen: "Generate & Load Problem"
+      },
+      bn: {
+        today: "আজকের সমস্যা",
+        workspace: "ওয়ার্কস্পেস",
+        archive: "আর্কাইভ",
+        generate: "সমস্যা তৈরি",
+        orbits: "☉ কক্ষপথ",
+        prev: "← পূর্ববর্তী",
+        next: "পরবর্তী →",
+        hint1: "ইঙ্গিত ১",
+        hint2: "ইঙ্গিত ২",
+        solution: "পূর্ণ সমাধান",
+        openWs: "গণিত ওয়ার্কস্পেস খুলুন",
+        check: "উত্তর যাচাই করুন",
+        genSim: "অনুরূপ সমস্যা তৈরি",
+        backProb: "← সমস্যায় ফিরে যান",
+        skipModal: "আজকের সমস্যায় যান",
+        orbitalHeading: "জ্যোতিঃপদার্থবিজ্ঞান কক্ষপথ",
+        genTitle: "নতুন অলিম্পিয়াড সমস্যা তৈরি করুন",
+        runGen: "সমস্যা তৈরি ও লোড করুন"
+      }
+    };
+
+    /* =========================================================================
+       4. RENDERING & KATEX HELPER
+       ========================================================================= */
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function applyThemeAndLang() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeToggleBtn").textContent = state.theme === "light" ? "☾ Dark" : "☀ Light";
+      document.getElementById("langToggleBtn").textContent = state.lang === "en" ? "EN / বাংলা" : "বাংলা / EN";
+
+      const t = I18N[state.lang];
+      const totalCount = allProblems().length;
+      document.getElementById("navToday").textContent = t.today;
+      document.getElementById("navWorkspace").textContent = t.workspace;
+      document.getElementById("navArchive").textContent = `${t.archive} (${totalCount})`;
+      document.getElementById("navGenerate").textContent = t.generate;
+      document.getElementById("openOrbitalBtn").textContent = t.orbits;
+      document.getElementById("prevProblemBtn").textContent = t.prev;
+      document.getElementById("nextProblemBtn").textContent = t.next;
+      document.getElementById("toggleHint1Btn").textContent = t.hint1;
+      document.getElementById("toggleHint2Btn").textContent = t.hint2;
+      document.getElementById("toggleSolutionBtn").textContent = t.solution;
+      document.getElementById("openWorkspaceFromProblemBtn").textContent = t.openWs;
+      document.getElementById("quickCheckBtn").textContent = t.check;
+      document.getElementById("generateSimilarBtn").textContent = t.genSim;
+      document.getElementById("wsBackToProblemBtn").textContent = t.backProb;
+      document.getElementById("skipModalBtn").textContent = t.skipModal;
+      document.getElementById("orbitalHeading").textContent = t.orbitalHeading;
+      document.getElementById("genTitle").textContent = t.genTitle;
+      document.getElementById("runGenerateBtn").textContent = t.runGen;
+    }
+
+    function renderProblemStage() {
+      const p = currentProblem();
+      const list = allProblems();
+      const isSolved = state.solvedIds.has(p.id);
+
+      const badgesHtml = `
+        <span class="badge olympiad">${p.olympiad}</span>
+        <span class="badge">${p.domain}</span>
+        <span class="badge">${p.difficulty}</span>
+        <span class="badge">#${state.currentIndex + 1} / ${list.length} (${p.id})</span>
+        ${isSolved ? `<span class="badge solved">✓ Solved</span>` : ""}
+      `;
+      document.getElementById("problemBadges").innerHTML = badgesHtml;
+      document.getElementById("wsProblemBadges").innerHTML = badgesHtml;
+
+      const titleText = state.lang === "bn" && p.titleBn ? p.titleBn : p.title;
+      const stmtText = state.lang === "bn" && p.statementBn ? p.statementBn : p.statement;
+
+      document.getElementById("problemTitle").textContent = titleText;
+      document.getElementById("problemStatement").innerHTML = stmtText;
+      document.getElementById("wsProblemText").innerHTML = `<strong>${titleText}:</strong> ${stmtText}`;
+      document.getElementById("wsTargetUnit").textContent = p.unit ? `Unit: ${p.unit}` : "";
+
+      document.getElementById("contentHint1").innerHTML = p.hint1;
+      document.getElementById("contentHint2").innerHTML = p.hint2;
+      document.getElementById("contentSolution").innerHTML = p.solution;
+
+      // Reset drawers & feedback on problem change
+      ["drawerHint1", "drawerHint2", "drawerSolution"].forEach(id => document.getElementById(id).classList.remove("visible"));
+      ["toggleHint1Btn", "toggleHint2Btn", "toggleSolutionBtn"].forEach(id => document.getElementById(id).classList.remove("open"));
+      document.getElementById("quickFeedback").textContent = "";
+      document.getElementById("wsFeedback").textContent = "";
+
+      renderMath(document.getElementById("view-today"));
+      renderMath(document.getElementById("wsProblemText"));
+    }
+
+    /* =========================================================================
+       5. MATHEMATICAL EXPRESSION EVALUATOR & ANSWER CHECKING
+       ========================================================================= */
+    function evaluateMathExpr(raw) {
+      if (!raw || !raw.trim()) return NaN;
+      let expr = raw.trim()
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .replace(/−/g, "-")
+        .replace(/\^/g, "**")
+        .replace(/π|pi/gi, "Math.PI")
+        .replace(/\bsqrt\(/gi, "Math.sqrt(")
+        .replace(/\bcbrt\(/gi, "Math.cbrt(")
+        .replace(/\bsin\(/gi, "Math.sin(")
+        .replace(/\bcos\(/gi, "Math.cos(")
+        .replace(/\btan\(/gi, "Math.tan(")
+        .replace(/\barcsin\(/gi, "Math.asin(")
+        .replace(/\barccos\(/gi, "Math.acos(")
+        .replace(/\barctan\(/gi, "Math.atan(")
+        .replace(/\bln\(/gi, "Math.log(")
+        .replace(/\blog10\(/gi, "Math.log10(")
+        .replace(/\blog\(/gi, "Math.log10(")
+        .replace(/\bexp\(/gi, "Math.exp(")
+        .replace(/\babs\(/gi, "Math.abs(");
+
+      // Safe character whitelist check
+      if (!/^[0-9+\-*/().,\sMathPIsqrtcblognexpa*eE]+$/.test(expr)) {
+        return NaN;
+      }
+      try {
+        const val = Function(`"use strict"; return (${expr});`)();
+        return typeof val === "number" && isFinite(val) ? val : NaN;
+      } catch {
+        return NaN;
+      }
+    }
+
+    function checkUserAnswer(inputStr, feedbackEl) {
+      const p = currentProblem();
+      const val = evaluateMathExpr(inputStr);
+      if (isNaN(val)) {
+        feedbackEl.className = "feedback-msg err";
+        feedbackEl.textContent = "Invalid numerical or mathematical expression. Check parentheses and operators.";
+        return;
+      }
+      const target = Number(p.answer);
+      const tol = p.tolerance || 0.02;
+      const relErr = target === 0 ? Math.abs(val) : Math.abs(val - target) / Math.abs(target);
+
+      if (relErr <= tol) {
+        state.solvedIds.add(p.id);
+        localStorage.setItem(STORAGE_KEYS.SOLVED, JSON.stringify([...state.solvedIds]));
+        feedbackEl.className = "feedback-msg ok";
+        feedbackEl.textContent = `✓ Correct! Computed value ${val.toPrecision(4)} matches reference (${target} ${p.unit || ""}).`;
+        renderProblemStage();
+        renderArchive();
+      } else {
+        feedbackEl.className = "feedback-msg err";
+        feedbackEl.textContent = `Not quite (evaluated ${val.toPrecision(4)}). Check unit conversions or open Hint 1 / Hint 2.`;
+      }
+    }
+
+    /* =========================================================================
+       6. WORKSPACE KEYPADS, CONSTANTS & DESMOS-STYLE PLOTTER
+       ========================================================================= */
+    const KEYPADS = {
+      roots: [
+        { label: "√(x)", insert: "sqrt(" },
+        { label: "∛(x)", insert: "cbrt(" },
+        { label: "x²", insert: "^2" },
+        { label: "xⁿ", insert: "^" },
+        { label: "10ⁿ", insert: "10^" },
+        { label: "eˣ", insert: "exp(" },
+        { label: "ln(x)", insert: "ln(" },
+        { label: "log₁₀", insert: "log10(" },
+        { label: "π", insert: "pi" },
+        { label: "×10^", insert: "e" }
+      ],
+      calc: [
+        { label: "sin(", insert: "sin(" },
+        { label: "cos(", insert: "cos(" },
+        { label: "tan(", insert: "tan(" },
+        { label: "arcsin", insert: "arcsin(" },
+        { label: "arccos", insert: "arccos(" },
+        { label: "arctan", insert: "arctan(" },
+        { label: "abs(", insert: "abs(" },
+        { label: "(", insert: "(" },
+        { label: ")", insert: ")" },
+        { label: "/", insert: "/" }
+      ],
+      astro: [
+        { label: "G", insert: "6.674e-11" },
+        { label: "c", insert: "2.998e8" },
+        { label: "h", insert: "6.626e-34" },
+        { label: "k_B", insert: "1.381e-23" },
+        { label: "σ", insert: "5.670e-8" },
+        { label: "M☉", insert: "1.989e30" },
+        { label: "R☉", insert: "6.957e8" },
+        { label: "L☉", insert: "3.828e26" },
+        { label: "1 AU", insert: "1.496e11" },
+        { label: "1 pc", insert: "3.086e16" }
+      ]
+    };
+
+    const IAU_CONSTANTS = [
+      { name: "G = 6.674e-11", val: "6.674e-11" },
+      { name: "c = 2.998e8", val: "2.998e8" },
+      { name: "M☉ = 1.989e30", val: "1.989e30" },
+      { name: "L☉ = 3.828e26", val: "3.828e26" },
+      { name: "1 AU = 1.496e11", val: "1.496e11" },
+      { name: "1 pc = 3.086e16", val: "3.086e16" },
+      { name: "b = 2.898e-3", val: "2.898e-3" },
+      { name: "H₀ = 70", val: "70" }
+    ];
+
+    function insertIntoWorkspace(str) {
+      const inp = document.getElementById("wsAnswerInput");
+      const start = inp.selectionStart || inp.value.length;
+      const end = inp.selectionEnd || inp.value.length;
+      inp.value = inp.value.slice(0, start) + str + inp.value.slice(end);
+      inp.focus();
+      inp.setSelectionRange(start + str.length, start + str.length);
+      updateKatexPreview();
+    }
+
+    function renderKeypads() {
+      const grid = document.getElementById("keypadGrid");
+      grid.innerHTML = "";
+      KEYPADS[state.activeKeypad].forEach(k => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key-btn";
+        btn.textContent = k.label;
+        btn.onclick = () => insertIntoWorkspace(k.insert);
+        grid.appendChild(btn);
+      });
+
+      const cbar = document.getElementById("constantsBar");
+      cbar.innerHTML = "";
+      IAU_CONSTANTS.forEach(c => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "const-chip";
+        chip.textContent = c.name;
+        chip.onclick = () => insertIntoWorkspace(c.val);
+        cbar.appendChild(chip);
+      });
+    }
+
+    function updateKatexPreview() {
+      const raw = document.getElementById("wsAnswerInput").value.trim();
+      const preview = document.getElementById("wsKatexPreview");
+      if (!raw) {
+        preview.textContent = "Preview";
+        return;
+      }
+      const tex = raw
+        .replace(/sqrt\(/g, "\\sqrt{")
+        .replace(/\*/g, " \\cdot ")
+        .replace(/pi/gi, "\\pi");
+      if (window.katex) {
+        try {
+          window.katex.render(tex, preview, { throwOnError: false, displayMode: false });
+          return;
+        } catch {}
+      }
+      preview.textContent = raw;
+    }
+
+    /* Desmos-Style HTML5 Canvas Plotter */
+    function compilePlotFn(exprStr) {
+      if (!exprStr || !exprStr.trim()) return null;
+      const sanitized = exprStr.trim()
+        .replace(/\^/g, "**")
+        .replace(/\bpi\b/gi, "Math.PI")
+        .replace(/\bsqrt\(/gi, "Math.sqrt(")
+        .replace(/\bsin\(/gi, "Math.sin(")
+        .replace(/\bcos\(/gi, "Math.cos(")
+        .replace(/\btan\(/gi, "Math.tan(")
+        .replace(/\blog\(/gi, "Math.log10(")
+        .replace(/\bln\(/gi, "Math.log(")
+        .replace(/\bexp\(/gi, "Math.exp(")
+        .replace(/\babs\(/gi, "Math.abs(");
+      try {
+        const fn = Function("x", `"use strict"; return (${sanitized});`);
+        fn(1);
+        return fn;
+      } catch {
+        return null;
+      }
+    }
+
+    function drawGraph() {
+      const canvas = document.getElementById("graphCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const scale = state.graphScale;
+      const cx = w / 2 + state.graphOffsetX;
+      const cy = h / 2 + state.graphOffsetY;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const isDark = state.theme === "dark";
+      ctx.strokeStyle = isDark ? "#1E293B" : "#E5E7EB";
+      ctx.lineWidth = 1;
+
+      // Grid lines
+      for (let gx = cx % scale; gx < w; gx += scale) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = cy % scale; gy < h; gy += scale) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = isDark ? "#64748B" : "#71717A";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+
+      const specs = [
+        { id: "fn1", color: "#2563EB" },
+        { id: "fn2", color: "#D97706" },
+        { id: "fn3", color: "#16A34A" }
+      ];
+
+      specs.forEach(s => {
+        const fn = compilePlotFn(document.getElementById(s.id).value);
+        if (!fn) return;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        let started = false;
+        for (let px = 0; px <= w; px += 2) {
+          const xVal = (px - cx) / scale;
+          let yVal;
+          try { yVal = fn(xVal); } catch { yVal = NaN; }
+          if (typeof yVal === "number" && isFinite(yVal)) {
+            const py = cy - yVal * scale;
+            if (py >= -200 && py <= h + 200) {
+              if (!started) { ctx.moveTo(px, py); started = true; }
+              else { ctx.lineTo(px, py); }
+            } else {
+              started = false;
+            }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      });
+
+      document.getElementById("zoomLabel").textContent = `Scale: ${scale} px/unit`;
+    }
+
+    /* =========================================================================
+       7. SINGLE-GRID ARCHIVE RENDERING
+       ========================================================================= */
+    function renderArchive() {
+      const list = allProblems();
+      const categories = ["ALL", "BAO", "BdOAA", "BSO", "IOAA Junior", "IOAA", "USAAO", "AI Generated"];
+      const pillsEl = document.getElementById("archiveFilterPills");
+      pillsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `filter-pill ${state.archiveFilter === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          state.archiveFilter = cat;
+          renderArchive();
+        };
+        pillsEl.appendChild(btn);
+      });
+
+      const q = state.archiveQuery.toLowerCase().trim();
+      const grid = document.getElementById("archiveGrid");
+      grid.innerHTML = "";
+
+      list.forEach((p, idx) => {
+        const matchesCat = state.archiveFilter === "ALL" || p.olympiad === state.archiveFilter;
+        const hay = `${p.id} ${p.title} ${p.domain} ${p.olympiad} ${p.statement}`.toLowerCase();
+        const matchesQuery = !q || hay.includes(q);
+        if (!matchesCat || !matchesQuery) return;
+
+        const solved = state.solvedIds.has(p.id);
+        const card = document.createElement("div");
+        card.className = "archive-card";
+        card.innerHTML = `
+          <div>
+            <div class="badges" style="margin-bottom: 0.55rem;">
+              <span class="badge olympiad">${p.olympiad}</span>
+              <span class="badge">${p.domain}</span>
+              ${solved ? `<span class="badge solved">✓</span>` : ""}
+            </div>
+            <div class="archive-card-title">${p.title}</div>
+          </div>
+          <div class="archive-card-snippet">${p.statement.replace(/\$/g, "")}</div>
+        `;
+        card.onclick = () => {
+          state.currentIndex = idx;
+          switchView("today");
+          renderProblemStage();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       8. GEMINI API OLYMPIAD PROBLEM GENERATOR
+       ========================================================================= */
+    async function generateOlympiadProblem() {
+      const apiKey = document.getElementById("apiKeyInput").value.trim() || localStorage.getItem(STORAGE_KEYS.API_KEY) || "";
+      const statusEl = document.getElementById("genStatus");
+      if (!apiKey) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = "Enter and save your Gemini API key first.";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
+
+      const olympiad = document.getElementById("genOlympiad").value;
+      const domain = document.getElementById("genDomain").value;
+      const difficulty = document.getElementById("genDifficulty").value;
+      const lang = document.getElementById("genLanguage").value;
+
+      statusEl.style.color = "var(--text-muted)";
+      statusEl.textContent = "Generating Olympiad problem via Gemini API...";
+      document.getElementById("runGenerateBtn").disabled = true;
+
+      const exemplar = CURATED_PROBLEMS.find(p => p.olympiad === olympiad) || CURATED_PROBLEMS[0];
+      const promptText = `Create one original ${olympiad} astronomy and astrophysics Olympiad problem in the domain "${domain}" at difficulty "${difficulty}".
+Language: ${lang === "bn" ? "Bangla (with standard LaTeX math symbols)" : "English"}.
+Style exemplar from ${exemplar.olympiad}: "${exemplar.statement}"
+Return ONLY valid JSON with keys:
+- title (string)
+- statement (string using $...$ LaTeX for math and giving exact numerical inputs)
+- hint1 (string explaining the physical setup without giving the equation)
+- hint2 (string giving the key governing formula)
+- solution (string showing concise algebraic derivation and final numeric result)
+- answer (number, exact numeric value)
+- unit (string)`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.7
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`API HTTP ${res.status}: ${errText.slice(0, 140)}`);
+        }
+
+        const data = await res.json();
+        const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(rawJson);
+
+        if (!parsed.statement || typeof parsed.answer !== "number") {
+          throw new Error("Incomplete JSON schema returned by model.");
+        }
+
+        const newProb = {
+          id: `AI-${state.customProblems.length + 1}`,
+          olympiad: "AI Generated",
+          domain,
+          difficulty,
+          title: parsed.title || `${olympiad} ${domain} Problem`,
+          statement: parsed.statement,
+          hint1: parsed.hint1 || "Identify the conserved physical quantities and governing regime.",
+          hint2: parsed.hint2 || "Set up the dimensional scaling relation from standard astrophysics laws.",
+          solution: parsed.solution || `Numerical result: ${parsed.answer} ${parsed.unit || ""}`,
+          answer: parsed.answer,
+          tolerance: 0.03,
+          unit: parsed.unit || ""
+        };
+
+        state.customProblems.push(newProb);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM, JSON.stringify(state.customProblems));
+        state.currentIndex = allProblems().length - 1;
+
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = "Generated and saved to Archive.";
+        applyThemeAndLang();
+        renderArchive();
+        renderProblemStage();
+        switchView("today");
+      } catch (err) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = `Generation failed: ${err.message}`;
+      } finally {
+        document.getElementById("runGenerateBtn").disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       9. REVOLVING PLANETARY ASTROPHYSICS ORBITAL ANIMATION
+       ========================================================================= */
+    let orbitAngle = 0;
+    function animateOrbits() {
+      const modal = document.getElementById("orbitalModal");
+      if (modal.classList.contains("open")) {
+        orbitAngle += 0.012;
+        const cx = 155;
+        const cy = 155;
+        const configs = [
+          { id: "planet0", r: 75, speed: 1.3, phase: 0 },
+          { id: "planet1", r: 110, speed: 0.95, phase: 1.7 },
+          { id: "planet2", r: 145, speed: 0.72, phase: 3.3 },
+          { id: "planet3", r: 110, speed: -0.82, phase: 4.9 }
+        ];
+        configs.forEach(c => {
+          const el = document.getElementById(c.id);
+          if (!el) return;
+          const theta = orbitAngle * c.speed + c.phase;
+          el.style.left = `${cx + c.r * Math.cos(theta)}px`;
+          el.style.top = `${cy + c.r * Math.sin(theta)}px`;
+        });
+      }
+      requestAnimationFrame(animateOrbits);
+    }
+
+    /* =========================================================================
+       10. NAVIGATION & EVENT BINDINGS
+       ========================================================================= */
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+
+      const mainEl = document.getElementById("mainContainer");
+      mainEl.classList.toggle("wide", viewName === "workspace" || viewName === "archive");
+
+      if (viewName === "workspace") {
+        drawGraph();
+        updateKatexPreview();
+      }
+      if (viewName === "archive") {
+        renderArchive();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Load saved API key into field if present
+      const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+      if (savedKey) document.getElementById("apiKeyInput").value = savedKey;
+
+      applyThemeAndLang();
+      renderProblemStage();
+      renderKeypads();
+      renderArchive();
+      drawGraph();
+      requestAnimationFrame(animateOrbits);
+
+      // Show orbital modal on first visit
+      if (!localStorage.getItem(STORAGE_KEYS.MODAL_SEEN)) {
+        document.getElementById("orbitalModal").classList.add("open");
+      }
+
+      // Navigation tabs
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+      document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("today"));
+
+      // Theme & Language toggles
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+        applyThemeAndLang();
+        drawGraph();
+      });
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "bn" : "en";
+        localStorage.setItem(STORAGE_KEYS.LANG, state.lang);
+        applyThemeAndLang();
+        renderProblemStage();
+      });
+
+      // Prev / Next problem
+      document.getElementById("prevProblemBtn").addEventListener("click", () => {
+        const len = allProblems().length;
+        state.currentIndex = (state.currentIndex - 1 + len) % len;
+        renderProblemStage();
+      });
+      document.getElementById("nextProblemBtn").addEventListener("click", () => {
+        const len = allProblems().length;
+        state.currentIndex = (state.currentIndex + 1) % len;
+        renderProblemStage();
+      });
+
+      // Hint 1, Hint 2 & Solution drawers
+      function bindDrawer(btnId, drawerId) {
+        document.getElementById(btnId).addEventListener("click", () => {
+          const d = document.getElementById(drawerId);
+          const b = document.getElementById(btnId);
+          d.classList.toggle("visible");
+          b.classList.toggle("open");
+          renderMath(d);
+        });
+      }
+      bindDrawer("toggleHint1Btn", "drawerHint1");
+      bindDrawer("toggleHint2Btn", "drawerHint2");
+      bindDrawer("toggleSolutionBtn", "drawerSolution");
+
+      // Workspace triggers
+      document.getElementById("openWorkspaceFromProblemBtn").addEventListener("click", () => {
+        document.getElementById("wsAnswerInput").value = document.getElementById("quickAnswerInput").value;
+        switchView("workspace");
+      });
+      document.getElementById("wsBackToProblemBtn").addEventListener("click", () => switchView("today"));
+
+      // Generate similar shortcut
+      document.getElementById("generateSimilarBtn").addEventListener("click", () => {
+        const p = currentProblem();
+        if (p.olympiad !== "AI Generated") {
+          document.getElementById("genOlympiad").value = p.olympiad;
+        }
+        document.getElementById("genDomain").value = p.domain;
+        switchView("generate");
+      });
+
+      // Answer checks
+      document.getElementById("quickCheckBtn").addEventListener("click", () => {
+        checkUserAnswer(document.getElementById("quickAnswerInput").value, document.getElementById("quickFeedback"));
+      });
+      document.getElementById("wsCheckBtn").addEventListener("click", () => {
+        checkUserAnswer(document.getElementById("wsAnswerInput").value, document.getElementById("wsFeedback"));
+      });
+      document.getElementById("wsClearBtn").addEventListener("click", () => {
+        document.getElementById("wsAnswerInput").value = "";
+        document.getElementById("wsFeedback").textContent = "";
+        updateKatexPreview();
+      });
+      document.getElementById("wsAnswerInput").addEventListener("input", updateKatexPreview);
+
+      // Keypad tabs
+      document.querySelectorAll(".keypad-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".keypad-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          state.activeKeypad = tab.dataset.pad;
+          renderKeypads();
+        });
+      });
+
+      // Graph controls
+      ["fn1", "fn2", "fn3"].forEach(id => {
+        document.getElementById(id).addEventListener("input", drawGraph);
+      });
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        state.graphScale = Math.min(160, Math.round(state.graphScale * 1.25));
+        drawGraph();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        state.graphScale = Math.max(10, Math.round(state.graphScale / 1.25));
+        drawGraph();
+      });
+      document.getElementById("resetGraphBtn").addEventListener("click", () => {
+        state.graphScale = 40;
+        state.graphOffsetX = 0;
+        state.graphOffsetY = 0;
+        drawGraph();
+      });
+      document.getElementById("graphCanvas").addEventListener("mousemove", e => {
+        const rect = e.target.getBoundingClientRect();
+        const px = (e.clientX - rect.left) * (e.target.width / rect.width);
+        const py = (e.clientY - rect.top) * (e.target.height / rect.height);
+        const x = ((px - (e.target.width / 2 + state.graphOffsetX)) / state.graphScale).toFixed(2);
+        const y = (((e.target.height / 2 + state.graphOffsetY) - py) / state.graphScale).toFixed(2);
+        document.getElementById("cursorCoords").textContent = `x: ${x}, y: ${y}`;
+      });
+
+      // Archive search
+      document.getElementById("archiveSearchInput").addEventListener("input", e => {
+        state.archiveQuery = e.target.value;
+        renderArchive();
+      });
+
+      // API key controls & generation
+      document.getElementById("toggleKeyVisBtn").addEventListener("click", () => {
+        const inp = document.getElementById("apiKeyInput");
+        const isPass = inp.type === "password";
+        inp.type = isPass ? "text" : "password";
+        document.getElementById("toggleKeyVisBtn").textContent = isPass ? "Hide" : "Show";
+      });
+      document.getElementById("saveKeyBtn").addEventListener("click", () => {
+        const val = document.getElementById("apiKeyInput").value.trim();
+        localStorage.setItem(STORAGE_KEYS.API_KEY, val);
+        document.getElementById("genStatus").textContent = val ? "API key saved to browser localStorage." : "API key cleared.";
+      });
+      document.getElementById("runGenerateBtn").addEventListener("click", generateOlympiadProblem);
+
+      // Orbital Modal controls
+      document.getElementById("openOrbitalBtn").addEventListener("click", () => {
+        document.getElementById("orbitalModal").classList.add("open");
+      });
+      document.getElementById("skipModalBtn").addEventListener("click", () => {
+        localStorage.setItem(STORAGE_KEYS.MODAL_SEEN, "1");
+        document.getElementById("orbitalModal").classList.remove("open");
+      });
+      document.querySelectorAll("[data-domain]").forEach(el => {
+        el.addEventListener("click", () => {
+          const dom = el.getAttribute("data-domain");
+          localStorage.setItem(STORAGE_KEYS.MODAL_SEEN, "1");
+          document.getElementById("orbitalModal").classList.remove("open");
+          const matchIdx = allProblems().findIndex(p => p.domain === dom);
+          if (matchIdx !== -1) {
+            state.currentIndex = matchIdx;
+            switchView("today");
+            renderProblemStage();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
